@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Smart IoT Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- AUTO REFRESH -->
+    <meta http-equiv="refresh" content="5">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a, #1e293b, #020617);
+            color: white;
+            padding: 20px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+        }
+
+        .title {
+            font-size: 26px;
+            color: #38bdf8;
+        }
+
+        /* CARDS */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            padding: 20px;
+            border-radius: 15px;
+            background: rgba(255,255,255,0.05);
+        }
+
+        /* ✅ FIXED CLASS NAMES */
+        .safe { border-left: 5px solid #22c55e; }
+        .warning { border-left: 5px solid #facc15; }
+        .critical { border-left: 5px solid #ef4444; }
+
+        .main {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .box {
+            background: rgba(255,255,255,0.05);
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+        }
+
+        /* ✅ FIXED STATUS */
+        .status-safe { background: #22c55e; padding: 5px 10px; border-radius: 10px; }
+        .status-warning { background: #facc15; color: black; padding: 5px 10px; border-radius: 10px; }
+        .status-critical { background: #ef4444; padding: 5px 10px; border-radius: 10px; }
+
+        .logout {
+            margin-top: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <div class="title">🌡️ Smart Medical Dashboard</div>
+</div>
+
+<!-- CARDS -->
+<div class="cards">
+
+    <!-- ✅ FIXED -->
+    <div class="card safe">
+        <h3>Safe (Medical Range)</h3>
+        <p>{{ safe }}</p>
+    </div>
+
+    <div class="card warning">
+        <h3>Warning</h3>
+        <p>{{ warning }}</p>
+    </div>
+
+    <div class="card critical">
+        <h3>Critical</h3>
+        <p>{{ critical }}</p>
+    </div>
+
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+    <!-- LIVE -->
+    <div class="box">
+        <h3>Live Data</h3>
+
+        {% for c in containers %}
+        <div class="item">
+            <span>{{ c.id }}</span>
+            <span>{{ c.temperature }}°C</span>
+
+            <span class="
+                {% if c.status == 'Safe (Medical Range)' %}status-safe
+                {% elif c.status == 'Warning' %}status-warning
+                {% else %}status-critical
+                {% endif %}
+            ">
+                {{ c.status }}
+            </span>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- LOGS -->
+    <div class="box">
+        <h3>Logs</h3>
+
+        {% for log in logs %}
+        <div class="item">
+            <span>{{ log.time.strftime("%H:%M:%S") }}</span>
+            <span>{{ log.temperature }}°C</span>
+
+            <span class="
+                {% if log.status == 'Safe (Medical Range)' %}status-safe
+                {% elif log.status == 'Warning' %}status-warning
+                {% else %}status-critical
+                {% endif %}
+            ">
+                {{ log.status }}
+            </span>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+<div class="logout">
+    <a href="/logout">Logout</a>
+</div>
+
+</body>
+</html>
